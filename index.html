@@ -11,6 +11,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@700&display=swap" rel="stylesheet" />
   <title>МЯТА — Игры для компании</title>
   <meta name="description" content="МЯТА — 12 офлайн-игр на одном телефоне без регистрации и интернета." />
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115286841', 'ym');
+
+      ym(115286841, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <!-- /Yandex.Metrika counter -->
   <style>
     :root {
       color-scheme: dark;
@@ -179,6 +191,63 @@
     footer a { color: var(--mint); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
     .age-foot { font-weight: 700; color: var(--mint); }
+    .cookie-notice {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .4);
+      backdrop-filter: blur(16px);
+    }
+    .cookie-notice[hidden] { display: none; }
+    .cookie-notice p {
+      margin: 0;
+      flex: 1;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      text-align: left;
+    }
+    .cookie-notice a { color: var(--mint); text-decoration: none; }
+    .cookie-notice a:hover { text-decoration: underline; }
+    .cookie-notice button {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--mint-ink);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .cookie-notice button:focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 3px;
+    }
+    .has-cookie-notice .page { padding-bottom: 108px; }
+    .has-cookie-notice .icon {
+      width: 88px;
+      height: 88px;
+      margin-bottom: 14px;
+      border-radius: 22px;
+    }
+    .has-cookie-notice main { padding-top: 28px; padding-bottom: 20px; }
+    .has-cookie-notice h1 { margin-bottom: 8px; }
+    .has-cookie-notice .lead { margin-bottom: 16px; }
+    .has-cookie-notice .features { margin-bottom: 16px; gap: 8px; }
+    .has-cookie-notice footer { margin-top: 16px; }
     @media (max-width: 600px) {
       .page { padding: 20px 12px 20px; }
       main { padding: 40px 18px 24px; border-radius: 18px; }
@@ -187,10 +256,15 @@
       h1 { font-size: 24px; }
       .lead { font-size: 16px; }
       .play, .store { width: 100%; min-width: 0; }
+      .cookie-notice { flex-direction: column; align-items: stretch; }
+      .cookie-notice button { width: 100%; }
+      .has-cookie-notice .page { padding-bottom: 176px; }
+      .has-cookie-notice main { padding-top: 24px; padding-bottom: 16px; }
     }
   </style>
 </head>
 <body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115286841" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <div class="page">
     <main>
       <div class="age" aria-label="Возрастная маркировка 18+">18+</div>
@@ -216,5 +290,27 @@
       <p class="age-foot">18+</p>
     </footer>
   </div>
+  <div class="cookie-notice" id="cookie-notice" hidden>
+    <p>Сайт использует файлы cookie и Яндекс Метрику для обезличенной статистики. <a href="/privacy">Политика конфиденциальности</a></p>
+    <button type="button" id="cookie-notice-ok">Понятно</button>
+  </div>
+  <script>
+    (function () {
+      var key = "myata-cookie-notice";
+      var notice = document.getElementById("cookie-notice");
+      var button = document.getElementById("cookie-notice-ok");
+      if (!notice || !button) return;
+      try {
+        if (localStorage.getItem(key) === "1") return;
+      } catch (error) {}
+      notice.hidden = false;
+      document.body.classList.add("has-cookie-notice");
+      button.addEventListener("click", function () {
+        try { localStorage.setItem(key, "1"); } catch (error) {}
+        notice.hidden = true;
+        document.body.classList.remove("has-cookie-notice");
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -120,25 +120,51 @@
       border-radius: 50%;
       background: var(--mint);
     }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 240px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--mint-ink);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 17px;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(61, 220, 154, .22);
+    }
+    .play:hover { filter: brightness(1.06); }
+    .play:focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 3px;
+    }
+    .play-help {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
     .store {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-width: 220px;
+      margin-top: 8px;
       padding: 12px 22px;
       border-radius: 999px;
-      background: var(--mint);
-      color: var(--mint-ink);
+      background: var(--glass-strong);
+      color: var(--mint);
       font-weight: 700;
       font-size: 16px;
-      border: 0;
-      opacity: 0.78;
+      border: 1px solid var(--line);
       cursor: default;
-    }
-    .soon {
-      margin: 12px 0 0;
-      color: var(--muted);
-      font-size: 14px;
     }
     footer {
       width: 100%;
@@ -160,6 +186,7 @@
       .icon { width: 88px; height: 88px; border-radius: 22px; }
       h1 { font-size: 24px; }
       .lead { font-size: 16px; }
+      .play, .store { width: 100%; min-width: 0; }
     }
   </style>
 </head>
@@ -176,8 +203,11 @@
         <li>На одном экране</li>
         <li>Без аккаунтов и подписок</li>
       </ul>
-      <span class="store" role="text">Скоро в RuStore</span>
-      <p class="soon">Веб-версия для iPhone — скоро</p>
+      <div class="actions">
+        <a class="play" href="/play/">Играть в браузере</a>
+        <p class="play-help">Для iPhone и без установки — работает офлайн</p>
+        <span class="store" role="text">Скоро в RuStore</span>
+      </div>
     </main>
     <footer>
       <p><a href="privacy/">Политика конфиденциальности</a></p>

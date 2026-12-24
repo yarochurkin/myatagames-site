@@ -73,6 +73,66 @@
       text-align: center;
       backdrop-filter: blur(16px);
     }
+    .games-block {
+      width: 100%;
+      max-width: 720px;
+      margin: 20px auto 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px 20px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+      backdrop-filter: blur(16px);
+    }
+    .games-block h2 {
+      margin: 0 0 8px;
+      font-family: var(--display);
+      font-size: 20px;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .games-lead {
+      margin: 0 0 16px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 15px;
+    }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      text-align: left;
+    }
+    .game-card:hover { border-color: var(--mint); }
+    .game-card strong { font-size: 15px; }
+    .game-card span { color: var(--muted); font-size: 13px; line-height: 1.35; }
+    .game-card em {
+      color: var(--mint);
+      font-style: normal;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .games-all {
+      display: inline-flex;
+      margin-top: 14px;
+      color: var(--mint);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .games-all:hover { text-decoration: underline; }
+    .games-all-wrap { text-align: center; }
     .age {
       position: absolute;
       top: 16px;
@@ -189,6 +249,22 @@
       color: var(--muted);
       font-size: 14px;
     }
+    .nav-mini {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-mini a {
+      color: var(--mint);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .nav-mini a:hover { text-decoration: underline; }
     footer p { margin: 0 0 6px; }
     footer a { color: var(--mint); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
@@ -258,6 +334,8 @@
       h1 { font-size: 24px; }
       .lead { font-size: 16px; }
       .play, .store { width: 100%; min-width: 0; }
+      .games-block { padding: 20px 14px 16px; border-radius: 18px; }
+      .games-grid { grid-template-columns: 1fr; }
       .cookie-notice { flex-direction: column; align-items: stretch; }
       .cookie-notice button { width: 100%; }
       .has-cookie-notice .page { padding-bottom: 176px; }
@@ -268,6 +346,10 @@
 <body>
   <noscript><div><img src="https://mc.yandex.ru/watch/115286841" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <div class="page">
+    <nav class="nav-mini" aria-label="Разделы сайта">
+      <a href="/games/">Все игры и правила</a>
+      <a href="/play/">Играть в браузере</a>
+    </nav>
     <main>
       <div class="age" aria-label="Возрастная маркировка 18+">18+</div>
       <img class="icon" src="icon.png" width="112" height="112" alt="Иконка приложения МЯТА" />
@@ -285,7 +367,27 @@
         <span class="store" role="text">Скоро в RuStore</span>
       </div>
     </main>
+    <section class="games-block" aria-labelledby="games-title">
+      <h2 id="games-title">12 игр и правила</h2>
+      <p class="games-lead">Откройте описание любой игры или сразу запустите её в браузере.</p>
+      <div class="games-grid">
+        <a class="game-card" href="/games/spy/"><strong>Шпион</strong><span>Роли и тайный блеф</span><em>Правила →</em></a>
+        <a class="game-card" href="/games/dice/"><strong>Кости</strong><span>Классика, Буллет и Костер</span><em>Правила →</em></a>
+        <a class="game-card" href="/games/words/"><strong>Объясни слово</strong><span>Синонимы на время</span><em>Правила →</em></a>
+        <a class="game-card" href="/games/whomi/"><strong>Кто я?</strong><span>Угадай слово на лбу</span><em>Правила →</em></a>
+        <a class="game-card" href="/games/bunker/"><strong>Бункер</strong><span>Кого пустить внутрь</span><em>Правила →</em></a>
+        <a class="game-card" href="/games/danetki/"><strong>Данетки</strong><span>Только да или нет</span><em>Правила →</em></a>
+        <a class="game-card" href="/games/tod/"><strong>Правда или действие</strong><span>Вопрос или задание</span><em>Правила →</em></a>
+        <a class="game-card" href="/games/five/"><strong>5 секунд</strong><span>Три ответа сразу</span><em>Правила →</em></a>
+        <a class="game-card" href="/games/mafia/"><strong>Мафия</strong><span>Ночь, роли, город</span><em>Правила →</em></a>
+        <a class="game-card" href="/games/crocodile/"><strong>Крокодил</strong><span>Покажи слово жестами</span><em>Правила →</em></a>
+        <a class="game-card" href="/games/never/"><strong>Я никогда не…</strong><span>Признания всей компании</span><em>Правила →</em></a>
+        <a class="game-card" href="/games/hat/"><strong>Шляпа</strong><span>Одни слова — разные раунды</span><em>Правила →</em></a>
+      </div>
+      <p class="games-all-wrap"><a class="games-all" href="/games/">Все игры и правила</a></p>
+    </section>
     <footer>
+      <p><a href="/games/">Все игры и правила</a></p>
       <p><a href="privacy/">Политика конфиденциальности</a></p>
       <p>Поддержка: <a href="mailto:help.myata.app@yandex.ru">help.myata.app@yandex.ru</a></p>
       <p>Разработчик: Чуркин Ярослав Олегович</p>

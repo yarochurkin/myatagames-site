@@ -20,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site-header.css" />
   <meta name="color-scheme" content="dark" />
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
@@ -53,7 +54,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 32px 16px 64px;
+      padding: 0 0 64px;
       font-family: var(--font);
       background:
         radial-gradient(1200px 600px at 50% -10%, rgba(61, 220, 154, .16), transparent 55%),
@@ -64,13 +65,17 @@
     }
     .container {
       max-width: 760px;
-      margin: 0 auto;
+      margin: 24px auto 0;
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 20px;
       padding: 32px 28px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
       backdrop-filter: blur(16px);
+    }
+    .container a {
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
     .badge {
       display: inline-block;
@@ -105,16 +110,19 @@
       border-bottom: 1px solid var(--line);
       padding-bottom: 6px;
     }
-    p { margin: 0 0 12px; }
-    ul { margin: 0 0 14px; padding-left: 20px; }
-    li { margin-bottom: 6px; }
+    p { margin: 0 0 12px; line-height: 1.65; }
+    ul { margin: 0 0 16px; padding-left: 1.15em; }
+    li { margin: 0 0 8px; line-height: 1.55; }
+    li:last-child { margin-bottom: 0; }
     .box {
-      background: var(--glass);
-      border-left: 4px solid var(--mint);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin: 18px 0;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      margin: 0 0 8px;
+      line-height: 1.6;
+      color: var(--muted);
     }
+    .box strong { color: var(--ink); }
     a { color: var(--mint); text-decoration: none; }
     a:hover { text-decoration: underline; }
     footer {
@@ -170,9 +178,9 @@
     }
     body.has-cookie-notice { padding-bottom: 140px; }
     @media (max-width: 600px) {
-      body { padding: 16px 10px 40px; }
-      .container { padding: 22px 18px; }
-      h1 { font-size: 22px; }
+      body { padding: 0 0 40px; }
+      .container { margin: 16px 10px 0; padding: 22px 18px; border-radius: 18px; }
+      h1 { font-size: 20px; overflow-wrap: normal; word-break: normal; }
       .cookie-notice { flex-direction: column; align-items: stretch; }
       .cookie-notice button { width: 100%; }
       body.has-cookie-notice { padding-bottom: 196px; }
@@ -181,6 +189,19 @@
 </head>
 <body>
   <noscript><div><img src="https://mc.yandex.ru/watch/115286841" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <img src="/icon.png" width="36" height="36" alt="" />
+        <strong>МЯТА</strong>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="/games/">Игры</a>
+        <a href="/dice/">Мятные грани</a>
+        <a href="/play/" data-goal="click_play_web">Играть</a>
+      </nav>
+    </div>
+  </header>
   <main class="container">
     <span class="badge">МЯТА · Myata Games</span>
     <h1>Политика конфиденциальности</h1>

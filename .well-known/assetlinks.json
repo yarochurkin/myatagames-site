@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ru.myatagames.app",
+      "sha256_cert_fingerprints": [
+        "33:5D:DF:3C:84:CD:30:A1:9D:58:58:4C:C3:AC:98:59:DF:E6:EF:10:27:FF:E5:93:3D:7E:00:2A:3D:D8:C1:74"
+      ]
+    }
+  }
+]

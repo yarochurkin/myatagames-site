@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://myatagames.ru/sitemap.xml
+
+Disallow: /play-test/

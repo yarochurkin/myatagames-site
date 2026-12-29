@@ -1,0 +1,26 @@
+const CACHE="myata-play-test-v1.1.0-ac5b85cdb8";
+const PRECACHE=["/play-test/","/play-test/index.html","/play-test/assets/index-7eh78Az7.js","/play-test/assets/index-CrpNvqtI.css","/play-test/assets/manrope-cyrillic-400-normal-BEg3i1Ia.woff","/play-test/assets/manrope-cyrillic-400-normal-BZUOmJok.woff2","/play-test/assets/manrope-cyrillic-600-normal-Dd5Po4KR.woff","/play-test/assets/manrope-cyrillic-600-normal-bN2wPbiF.woff2","/play-test/assets/manrope-cyrillic-700-normal-4mLii7EA.woff","/play-test/assets/manrope-cyrillic-700-normal-xxA9VfpE.woff2","/play-test/assets/manrope-latin-400-normal-BA2nI4O_.woff2","/play-test/assets/manrope-latin-400-normal-Dh-rS19J.woff","/play-test/assets/manrope-latin-600-normal-BIPwMcit.woff","/play-test/assets/manrope-latin-600-normal-BjJqhYQs.woff2","/play-test/assets/manrope-latin-700-normal-CFx_F9Gr.woff","/play-test/assets/manrope-latin-700-normal-Dm28137k.woff2","/play-test/assets/unbounded-cyrillic-700-normal-BKv7sql3.woff","/play-test/assets/unbounded-cyrillic-700-normal-BnWDpkfm.woff2","/play-test/assets/unbounded-latin-700-normal-CZtriu5h.woff","/play-test/assets/unbounded-latin-700-normal-CaoNriVp.woff2","/play-test/assets/web-DvQOlDUE.js","/play-test/assets/web-wOvCQojG.js","/play-test/audio/bunker/ai.mp3","/play-test/audio/bunker/asteroid.mp3","/play-test/audio/bunker/drought.mp3","/play-test/audio/bunker/flare.mp3","/play-test/audio/bunker/flood.mp3","/play-test/audio/bunker/fog.mp3","/play-test/audio/bunker/ice.mp3","/play-test/audio/bunker/nuclear.mp3","/play-test/audio/bunker/pandemic.mp3","/play-test/audio/bunker/quake.mp3","/play-test/audio/bunker/volcano.mp3","/play-test/audio/bunker/zombie.mp3","/play-test/favicon.svg","/play-test/icon-180.png","/play-test/icon-192.png","/play-test/icon-512.png","/play-test/manifest.webmanifest"];
+const INDEX="/play-test/index.html";
+self.addEventListener("install",(event)=>{
+  event.waitUntil(caches.open(CACHE).then((cache)=>cache.addAll(PRECACHE)).then(()=>self.skipWaiting()));
+});
+self.addEventListener("activate",(event)=>{
+  event.waitUntil(caches.keys().then((keys)=>Promise.all(keys.filter((key)=>key!==CACHE).map((key)=>caches.delete(key)))).then(()=>self.clients.claim()));
+});
+self.addEventListener("fetch",(event)=>{
+  const req=event.request;
+  if(req.method!=="GET")return;
+  const url=new URL(req.url);
+  if(url.origin!==self.location.origin)return;
+  if(req.mode==="navigate"){
+    event.respondWith(fetch(req).then((res)=>res).catch(()=>caches.match(INDEX)).then((hit)=>hit||caches.match(INDEX)));
+    return;
+  }
+  event.respondWith(caches.match(req).then((hit)=>hit||fetch(req).then((res)=>{
+    if(res.ok){
+      const copy=res.clone();
+      caches.open(CACHE).then((cache)=>cache.put(req,copy));
+    }
+    return res;
+  }).catch(()=>caches.match(INDEX))));
+});

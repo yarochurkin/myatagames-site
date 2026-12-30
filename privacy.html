@@ -330,8 +330,7 @@
         var params = { source_page: window.location.pathname || "/" };
         try {
           var game = (new URL(href, window.location.href).searchParams.get("game") || "").trim().toLowerCase();
-          if (game === "alias") game = "words";
-          if (game) params.game = game;
+          params.game = game || "all";
         } catch (error) {}
         return params;
       }

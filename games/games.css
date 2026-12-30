@@ -201,6 +201,28 @@ h3 { margin: 0 0 8px; font-size: 16px; }
   font-weight: 700;
   font-size: 13px;
 }
+.table-wrap { overflow-x: auto; margin: 16px 0 0; }
+.pick-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.pick-table th,
+.pick-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.pick-table th { color: var(--mint); font-size: 13px; }
+.pick-table a { color: var(--mint); text-decoration: none; font-weight: 700; }
+.pick-table a:hover { text-decoration: underline; }
+.word-list {
+  margin: 0;
+  padding-left: 1.15em;
+}
+.word-list li { margin: 0 0 8px; }
+.word-list strong { color: var(--ink); }
 .site-footer {
   border-top: 1px solid var(--line);
   padding: 20px 0 32px;

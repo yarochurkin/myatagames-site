@@ -21,10 +21,20 @@
 })();
 
 (function () {
-  function reachGoal(goal) {
+  function reachGoal(goal, params) {
     if (typeof window.ym === "function") {
-      window.ym(115286841, "reachGoal", goal);
+      if (params) window.ym(115286841, "reachGoal", goal, params);
+      else window.ym(115286841, "reachGoal", goal);
     }
+  }
+
+  function playClickParams(href) {
+    var params = { source_page: window.location.pathname || "/" };
+    try {
+      var game = (new URL(href, window.location.href).searchParams.get("game") || "").trim().toLowerCase();
+      params.game = game || "all";
+    } catch (error) {}
+    return params;
   }
 
   function pathnameOf(href) {
@@ -58,15 +68,17 @@
     var href = link.getAttribute("href") || "";
     var dataGoal = link.getAttribute("data-goal") || "";
     var goal = "";
+    var params = null;
 
     if (dataGoal === "click_play_web" || isPlayHref(href)) {
       goal = "click_play_web";
+      params = playClickParams(href);
     } else if (/^mailto:/i.test(href)) {
       goal = "support_or_suggest_click";
     } else if (dataGoal === "click_rustore" || isRuStoreHref(href)) {
       goal = "click_rustore";
     }
 
-    if (goal) reachGoal(goal);
+    if (goal) reachGoal(goal, params);
   });
 })();

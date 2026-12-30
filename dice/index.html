@@ -12,19 +12,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/site-header.css" />
-  <title>Мятные грани — слияние кубиков: офлайн-головоломка | МЯТА</title>
-  <meta name="description" content="Мятные грани — офлайн-головоломка Dice Merge: сливайте 3+ одинаковых кубика, собирайте «Мятный лист», играйте на сетках 3×3–6×6. Возраст 0+/6+." />
+  <title>Мятные грани — головоломка со слиянием кубиков</title>
+  <meta name="description" content="Мятные грани — спокойная головоломка без интернета: соединяйте одинаковые кубики, собирайте каскады и растите листок мяты. Поля от 3×3 до 6×6." />
   <link rel="canonical" href="https://myatagames.ru/dice/" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:site_name" content="МЯТА" />
-  <meta property="og:title" content="Мятные грани — слияние кубиков: офлайн-головоломка | МЯТА" />
-  <meta property="og:description" content="Сливайте 3+ одинаковых кубика, собирайте листки мяты и играйте на сетках 3×3–6×6. 100% офлайн, возраст 0+/6+." />
+  <meta property="og:title" content="Мятные грани — головоломка со слиянием кубиков" />
+  <meta property="og:description" content="Мятные грани — спокойная головоломка без интернета: соединяйте одинаковые кубики, собирайте каскады и растите листок мяты. Поля от 3×3 до 6×6." />
   <meta property="og:url" content="https://myatagames.ru/dice/" />
-  <meta property="og:image" content="https://myatagames.ru/assets/dice/icon-mint-glass.png" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Мятные грани — слияние кубиков: офлайн-головоломка | МЯТА" />
-  <meta name="twitter:description" content="Сливайте 3+ одинаковых кубика, собирайте листки мяты и играйте на сетках 3×3–6×6. 100% офлайн, возраст 0+/6+." />
+  <meta property="og:image" content="https://myatagames.ru/og/mint-edges.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://myatagames.ru/og/mint-edges.png" />
+  <meta name="twitter:title" content="Мятные грани — головоломка со слиянием кубиков" />
+  <meta name="twitter:description" content="Мятные грани — спокойная головоломка без интернета: соединяйте одинаковые кубики, собирайте каскады и растите листок мяты. Поля от 3×3 до 6×6." />
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
       (function(m,e,t,r,i,k,a){
@@ -38,17 +41,36 @@
   </script>
   <!-- /Yandex.Metrika counter -->
   <script type="application/ld+json">
+  [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Главная",
+        "item": "https://myatagames.ru/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Мятные грани",
+        "item": "https://myatagames.ru/dice/"
+      }
+    ]
+  },
   {
     "@context": "https://schema.org",
     "@type": "VideoGame",
     "name": "Мятные грани — слияние кубиков",
     "alternateName": "Mint Edges Dice Merge",
     "url": "https://myatagames.ru/dice/",
-    "description": "Офлайн-головоломка: сливайте 3 и более одинаковых кубика, собирайте «Мятный лист» 7-го уровня и играйте на сетках 3×3–6×6.",
+    "description": "Офлайн-головоломка: сливайте 3 и более одинаковых кубика, собирайте листок мяты 7-го уровня и играйте на сетках 3×3–6×6.",
     "genre": "Puzzle",
     "playMode": "SinglePlayer",
     "applicationCategory": "Game",
-    "operatingSystem": "Android, Web",
+    "operatingSystem": "Android",
     "inLanguage": "ru-RU",
     "contentRating": "0+/6+",
     "author": {
@@ -60,6 +82,7 @@
       "name": "МЯТА"
     }
   }
+  ]
   </script>
   <style>
     :root {
@@ -197,7 +220,11 @@
       outline: 2px solid var(--mint);
       outline-offset: 3px;
     }
-    .panel { margin-top: 16px; }
+    .panel { margin-top: 16px; scroll-margin-top: 80px; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .faq details:last-child { border-bottom: 0; padding-bottom: 0; }
+    .faq summary { cursor: pointer; font-weight: 700; line-height: 1.45; }
+    .faq details p { margin: 8px 0 0; color: var(--muted); }
     .panel p { margin: 0 0 12px; line-height: 1.6; }
     .panel p:last-child { margin-bottom: 0; }
     .panel ul, .panel ol { margin: 0 0 12px; padding-left: 20px; }
@@ -332,7 +359,6 @@
       <nav class="nav" aria-label="Основная навигация">
         <a href="/games/">Игры</a>
         <a href="/dice/" aria-current="page">Мятные грани</a>
-        <a href="/play/" data-goal="click_play_web">Играть</a>
       </nav>
     </div>
   </header>
@@ -346,7 +372,7 @@
       </div>
       <p class="kicker">Офлайн-головоломка · МЯТА</p>
       <h1>Мятные грани — слияние кубиков</h1>
-      <p class="lead">Спокойная Dice Merge-головоломка: соединяйте одинаковые кубики, собирайте каскады и растите «Мятный лист». Игра работает без интернета и без регистрации.</p>
+      <p class="lead">Спокойная Dice Merge-головоломка: соединяйте одинаковые кубики, собирайте каскады и растите листок мяты. Игра работает без интернета и без регистрации.</p>
       <div class="meta-row">
         <span class="chip">Сетки 3×3–6×6</span>
         <span class="chip">100% офлайн</span>
@@ -357,12 +383,12 @@
       </div>
     </article>
 
-    <section class="panel">
+    <section class="panel" id="how">
       <h2>Как играть</h2>
       <p>На поле появляются кубики с гранями. Соберите группу из трёх и более одинаковых соседних кубиков — они сольются в кубик следующего уровня. Чем длиннее цепочка, тем выше итоговая грань.</p>
       <p>Если после слияния рядом снова оказываются одинаковые кубики, запускается комбо-каскад: поле само продолжает сливать группы, пока комбинации не закончатся. За каскады начисляются дополнительные очки.</p>
       <p>Три шестёрки объединяются в 1 листок мяты (7-й уровень) и сразу приносят +1 листок на баланс. Один листок сам по себе соседние клетки не очищает.</p>
-      <p>Три или больше листков мяты рядом взрываются, очищают квадрат 3×3 вокруг и дают +3 листка на баланс, а также бустеры «Молот» и «Перемешивание».</p>
+      <p>Три или больше листков мяты рядом взрываются, очищают квадрат 3×3 вокруг и дают +3 листка на баланс и бустеры «Молот» и «Перемешать».</p>
       <p>Отдельно на баланс начисляется +1 листок за каждые 1&nbsp;000 очков.</p>
     </section>
 
@@ -387,6 +413,26 @@
         <div class="card"><strong>Перемешать</strong><span>Переставляет кубики на поле, если ходов почти не осталось.</span></div>
         <div class="card"><strong>Офлайн</strong><span>Игра рассчитана на полную работу без сети: прогресс, рекорды и настройки хранятся локально.</span></div>
       </div>
+    </section>
+
+    <section class="panel faq" id="faq">
+      <h2>Частые вопросы</h2>
+      <details>
+        <summary>Чем «Мятные грани» отличаются от «Костей» в сборнике «МЯТА»?</summary>
+        <p>«Кости» — игра для компании со ставками и блефом. «Мятные грани» — головоломка для одного игрока: нужно объединять одинаковые кубики.</p>
+      </details>
+      <details>
+        <summary>Какие есть размеры поля?</summary>
+        <p>Можно выбрать сетку 3×3, 4×4, 5×5 или 6×6. Основное поле — 5×5.</p>
+      </details>
+      <details>
+        <summary>Нужен ли интернет?</summary>
+        <p>Нет, в «Мятные грани» можно играть без интернета.</p>
+      </details>
+      <details>
+        <summary>Где сохраняется прогресс?</summary>
+        <p>На устройстве: рекорды, настройки, скины и незаконченная партия остаются локально.</p>
+      </details>
     </section>
 
     <section class="panel" id="where">
@@ -463,10 +509,20 @@
   <!-- При любых корректировках функционала, кнопок или разделов сайта обязательно проверять и актуализировать JS-цели Яндекс Метрики (115286841). -->
   <script>
     (function () {
-      function reachGoal(goal) {
+      function reachGoal(goal, params) {
         if (typeof window.ym === "function") {
-          window.ym(115286841, "reachGoal", goal);
+          if (params) window.ym(115286841, "reachGoal", goal, params);
+          else window.ym(115286841, "reachGoal", goal);
         }
+      }
+
+      function playClickParams(href) {
+        var params = { source_page: window.location.pathname || "/" };
+        try {
+          var game = (new URL(href, window.location.href).searchParams.get("game") || "").trim().toLowerCase();
+          params.game = game || "all";
+        } catch (error) {}
+        return params;
       }
 
       reachGoal("dice_page_open");
@@ -508,16 +564,18 @@
         var href = link.getAttribute("href") || "";
         var dataGoal = link.getAttribute("data-goal") || "";
         var goal = "";
+        var params = null;
 
         if (dataGoal === "click_play_web" || isPlayHref(href)) {
           goal = "click_play_web";
+          params = playClickParams(href);
         } else if (/^mailto:/i.test(href)) {
           goal = "support_or_suggest_click";
         } else if (dataGoal === "click_rustore" || isRuStoreHref(href)) {
           goal = "click_rustore";
         }
 
-        if (goal) reachGoal(goal);
+        if (goal) reachGoal(goal, params);
       });
     })();
   </script>

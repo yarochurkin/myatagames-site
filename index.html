@@ -11,20 +11,47 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site-header.css" />
-  <title>МЯТА — игры студии: компания 18+ и Мятные грани</title>
-  <meta name="description" content="Студия «МЯТА»: «МЯТА — Игры для компании» 18+ и офлайн-головоломка «Мятные грани — слияние кубиков». Играйте в браузере, без регистрации." />
+  <link rel="stylesheet" href="/assets/home.css" />
+  <title>МЯТА — игры для компании и головоломка со слиянием кубиков</title>
+  <meta name="description" content="МЯТА — 12 игр для компании 18+: Шпион, Бункер, Данетки и другие. Играйте в браузере без регистрации. Здесь же — соло-головоломка «Мятные грани»." />
   <link rel="canonical" href="https://myatagames.ru/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:site_name" content="МЯТА" />
-  <meta property="og:title" content="МЯТА — игры студии: компания 18+ и Мятные грани" />
-  <meta property="og:description" content="Студия «МЯТА»: 12 офлайн-игр для компании и головоломка «Мятные грани — слияние кубиков». Без регистрации." />
+  <meta property="og:title" content="МЯТА — игры для компании и головоломка со слиянием кубиков" />
+  <meta property="og:description" content="МЯТА — 12 игр для компании 18+: Шпион, Бункер, Данетки и другие. Играйте в браузере без регистрации. Здесь же — соло-головоломка «Мятные грани»." />
   <meta property="og:url" content="https://myatagames.ru/" />
-  <meta property="og:image" content="https://myatagames.ru/icon.png" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="МЯТА — игры студии: компания 18+ и Мятные грани" />
-  <meta name="twitter:description" content="Студия «МЯТА»: 12 офлайн-игр для компании и головоломка «Мятные грани — слияние кубиков». Без регистрации." />
+  <meta property="og:image" content="https://myatagames.ru/og/myata-games.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="МЯТА — игры для компании и головоломка со слиянием кубиков" />
+  <meta name="twitter:description" content="МЯТА — 12 игр для компании 18+: Шпион, Бункер, Данетки и другие. Играйте в браузере без регистрации. Здесь же — соло-головоломка «Мятные грани»." />
+  <meta name="twitter:image" content="https://myatagames.ru/og/myata-games.png" />
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "МЯТА",
+      "url": "https://myatagames.ru/",
+      "inLanguage": "ru-RU",
+      "publisher": {
+        "@type": "Organization",
+        "name": "МЯТА",
+        "url": "https://myatagames.ru/"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "МЯТА",
+      "url": "https://myatagames.ru/",
+      "logo": "https://myatagames.ru/icon.png",
+      "sameAs": ["https://vk.ru/myatagames"]
+    }
+  ]
+  </script>
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
       (function(m,e,t,r,i,k,a){
@@ -37,301 +64,6 @@
       ym(115286841, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
   </script>
   <!-- /Yandex.Metrika counter -->
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #07110e;
-      --ink: #eef7f3;
-      --muted: #9aada4;
-      --mint: #3ddc9a;
-      --mint-deep: #1e8f68;
-      --mint-ink: #062018;
-      --glass: rgba(255, 255, 255, .07);
-      --glass-strong: rgba(255, 255, 255, .11);
-      --line: rgba(255, 255, 255, .14);
-      --panel: rgba(16, 28, 24, .92);
-      --frost: #0a1612;
-      --display: "Unbounded", "Segoe UI", sans-serif;
-      --font: "Manrope", "Segoe UI", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      font-family: var(--font);
-      background:
-        radial-gradient(1200px 600px at 50% -10%, rgba(61, 220, 154, .16), transparent 55%),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-      font-size: 16px;
-    }
-    .page {
-      min-height: calc(100vh - 56px);
-      display: flex;
-      flex-direction: column;
-      padding: 28px 16px 28px;
-    }
-    .hero {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto 24px;
-      text-align: center;
-    }
-    .icon {
-      width: 80px;
-      height: 80px;
-      border-radius: 22px;
-      display: block;
-      margin: 0 auto 16px;
-      box-shadow: 0 12px 28px rgba(61, 220, 154, .18);
-    }
-    h1 {
-      margin: 0 0 10px;
-      font-family: var(--display);
-      font-weight: 700;
-      font-size: 32px;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-    }
-    .lead {
-      margin: 0 auto;
-      max-width: 36em;
-      color: var(--muted);
-      font-size: 18px;
-      line-height: 1.55;
-    }
-    .products {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      align-items: start;
-    }
-    .product {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 28px 24px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
-      backdrop-filter: blur(16px);
-    }
-    .age {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--glass-strong);
-      color: var(--mint);
-      border: 1px solid var(--line);
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.02em;
-    }
-    .kicker {
-      margin: 0 56px 8px 0;
-      color: var(--mint);
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      font-size: 12px;
-    }
-    .product h2 {
-      margin: 0 56px 10px 0;
-      font-family: var(--display);
-      font-size: 22px;
-      line-height: 1.3;
-    }
-    .product > p {
-      margin: 0 0 16px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-    .features {
-      list-style: none;
-      margin: 0 0 20px;
-      padding: 0;
-      display: grid;
-      gap: 8px;
-    }
-    .features li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 0;
-      color: var(--ink);
-      font-size: 15px;
-      line-height: 1.45;
-    }
-    .features li::before {
-      content: "";
-      flex: 0 0 7px;
-      width: 7px;
-      height: 7px;
-      margin-top: 7px;
-      border-radius: 50%;
-      background: var(--mint);
-    }
-    .dice-showcase {
-      display: grid;
-      gap: 14px;
-      margin: 0 0 18px;
-    }
-    .dice-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 20px;
-      display: block;
-      box-shadow: 0 12px 28px rgba(61, 220, 154, .2);
-    }
-    .dice-phones {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .phone-shot {
-      margin: 0;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #050c0a;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, .28);
-    }
-    .phone-shot img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .actions {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 10px;
-      margin-top: auto;
-    }
-    .play, .ghost, .store {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      font-family: var(--font);
-      font-weight: 700;
-      font-size: 16px;
-      text-decoration: none;
-      text-align: center;
-    }
-    .play {
-      background: var(--mint);
-      color: var(--mint-ink);
-      box-shadow: 0 10px 24px rgba(61, 220, 154, .22);
-    }
-    .play:hover { filter: brightness(1.06); }
-    .ghost {
-      background: var(--glass-strong);
-      color: var(--mint);
-      border: 1px solid var(--line);
-    }
-    .ghost:hover { border-color: var(--mint); }
-    .play:focus-visible, .ghost:focus-visible {
-      outline: 2px solid var(--mint);
-      outline-offset: 3px;
-    }
-    .store {
-      background: transparent;
-      color: var(--muted);
-      border: 1px dashed var(--line);
-      cursor: default;
-    }
-    .play-help {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      text-align: center;
-      line-height: 1.45;
-    }
-    footer {
-      width: 100%;
-      max-width: 980px;
-      margin: 28px auto 0;
-      padding-top: 8px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    footer p { margin: 0 0 6px; }
-    footer a { color: var(--mint); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-    .cookie-notice {
-      position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: 12px;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 10px 12px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, .4);
-      backdrop-filter: blur(16px);
-    }
-    .cookie-notice[hidden] { display: none; }
-    .cookie-notice p {
-      margin: 0;
-      flex: 1;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
-      text-align: left;
-    }
-    .cookie-notice a { color: var(--mint); text-decoration: none; }
-    .cookie-notice a:hover { text-decoration: underline; }
-    .cookie-notice button {
-      flex: 0 0 auto;
-      padding: 8px 14px;
-      border: 0;
-      border-radius: 999px;
-      background: var(--mint);
-      color: var(--mint-ink);
-      font-family: var(--font);
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .cookie-notice button:focus-visible {
-      outline: 2px solid var(--mint);
-      outline-offset: 3px;
-    }
-    .has-cookie-notice .page { padding-bottom: 108px; }
-    @media (max-width: 800px) {
-      .products { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 600px) {
-      .page { padding: 20px 12px 24px; }
-      h1 { font-size: 26px; }
-      .lead { font-size: 16px; }
-      .product { padding: 22px 16px 18px; border-radius: 18px; }
-      .product h2 { font-size: 20px; }
-      .dice-icon { width: 64px; height: 64px; border-radius: 18px; }
-      .cookie-notice { flex-direction: column; align-items: stretch; }
-      .cookie-notice button { width: 100%; }
-      .has-cookie-notice .page { padding-bottom: 176px; }
-    }
-  </style>
 </head>
 <body>
   <noscript><div><img src="https://mc.yandex.ru/watch/115286841" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -348,67 +80,110 @@
       </nav>
     </div>
   </header>
+
   <div class="page">
     <header class="hero">
-      <img class="icon" src="icon.png" width="80" height="80" alt="Иконка студии МЯТА" />
-      <h1>МЯТА — игры студии</h1>
+      <h1>Игры для компании и головоломки от МЯТЫ</h1>
       <p class="lead">Офлайн-игры без регистрации: компания на одном телефоне и спокойная головоломка со слиянием кубиков.</p>
     </header>
-    <main class="products">
-      <article class="product" aria-labelledby="party-title">
-        <div class="age">18+</div>
-        <p class="kicker">Для компании</p>
-        <h2 id="party-title">МЯТА — Игры для компании</h2>
-        <p>12 офлайн-игр на одном телефоне без интернета. Роли, слова, жесты и разговоры — гости ничего не устанавливают.</p>
-        <ul class="features">
-          <li>12 игр в одном приложении</li>
-          <li>Работает офлайн</li>
-          <li>На одном экране</li>
-          <li>Без аккаунтов и подписок</li>
-        </ul>
-        <div class="actions">
-          <a class="play" href="/play/" data-goal="click_play_web">Играть в браузере</a>
-          <p class="play-help">Для iPhone и без установки — работает офлайн</p>
-          <a class="ghost" href="/games/">Все 12 игр и правила</a>
-          <span class="store">Скоро в RuStore</span>
-        </div>
-      </article>
-      <article class="product" aria-labelledby="dice-title">
-        <div class="age">0+ / 6+</div>
-        <p class="kicker">Головоломка</p>
-        <h2 id="dice-title">Мятные грани — слияние кубиков</h2>
-        <p>Офлайн-головоломка 5×5, а также сетки 3×3–6×6. Уровни сложности, скины и бустеры — без регистрации и сети.</p>
-        <div class="dice-showcase">
-          <img class="dice-icon" src="/assets/dice/icon-mint-glass.webp" width="72" height="72" alt="Иконка игры Мятные грани" />
-          <div class="dice-phones">
+
+    <main>
+      <div class="products">
+        <article class="product" aria-labelledby="party-title">
+          <div class="product-top">
+            <p class="kicker">Для компании</p>
+            <span class="age">18+</span>
+          </div>
+          <div class="product-heading">
+            <img class="product-icon" src="/icon.png" width="48" height="48" alt="" />
+            <h2 id="party-title">МЯТА — Игры для компании</h2>
+          </div>
+          <div class="product-desc">
+            <p>12 игр на одном телефоне без интернета. Роли, слова, жесты и разговоры — гости ничего не устанавливают.</p>
+            <p class="product-note">В браузерной версии есть онлайн-комнаты для <a href="/games/bunker/">«Бункера»</a> и <a href="/games/dice/">«Костей»</a> (Классика): каждый играет со своего телефона.</p>
+          </div>
+          <div class="showcase">
             <figure class="phone-shot">
-              <picture>
-                <source srcset="/assets/dice/menu.webp" type="image/webp" />
-                <img src="/assets/dice/menu.png" width="720" height="1600" alt="Главное меню игры Мятные грани" />
-              </picture>
+              <img src="/assets/myata/catalog.webp" width="686" height="1435" alt="Каталог игр МЯТА: Шпион, Кости, Объясни слово, Кто я?, Бункер и другие" />
             </figure>
             <figure class="phone-shot">
-              <picture>
-                <source srcset="/assets/dice/gameplay.webp" type="image/webp" />
-                <img src="/assets/dice/gameplay.png" width="720" height="1600" alt="Живая партия Мятных граней: поле 5×5 с кубиками и листком мяты" />
-              </picture>
+              <img src="/assets/myata/words.webp" width="686" height="1435" alt="Раунд игры Объясни слово: таймер и слово радуга" />
             </figure>
           </div>
+          <ul class="features">
+            <li>12 игр в одном приложении</li>
+            <li>Работает офлайн</li>
+            <li>На одном экране</li>
+            <li>Без аккаунтов и подписок</li>
+          </ul>
+          <div class="actions">
+            <a class="play" href="/play/" data-goal="click_play_web">Играть в браузере</a>
+            <a class="ghost" href="/games/">Все 12 игр и правила</a>
+            <p class="play-help">Для iPhone и без установки — работает офлайн</p>
+            <span class="store">Скоро в RuStore</span>
+          </div>
+        </article>
+
+        <article class="product" aria-labelledby="dice-title">
+          <div class="product-top">
+            <p class="kicker">Головоломка</p>
+            <span class="age">0+ / 6+</span>
+          </div>
+          <div class="product-heading">
+            <img class="product-icon" src="/assets/dice/icon-mint-glass.webp" width="48" height="48" alt="" />
+            <h2 id="dice-title">Мятные грани — слияние кубиков</h2>
+          </div>
+          <div class="product-desc">
+            <p>Одиночная головоломка: объединяйте три и более одинаковых кубика и выращивайте листок мяты.</p>
+            <p class="product-note">Основное поле — 5×5. Начните с лёгкого уровня или сразу выберите средний либо сложный.</p>
+          </div>
+          <div class="showcase">
+            <figure class="phone-shot">
+              <img src="/assets/dice/menu.webp" width="720" height="1600" alt="Главное меню игры Мятные грани" />
+            </figure>
+            <figure class="phone-shot">
+              <img src="/assets/dice/gameplay.webp" width="720" height="1600" alt="Живая партия Мятных граней: поле 5×5 с кубиками и листком мяты" />
+            </figure>
+          </div>
+          <ul class="features">
+            <li>Объединение кубиков</li>
+            <li>Сетки от 3×3 до 6×6</li>
+            <li>Скины, фоны и бустеры</li>
+            <li>100% офлайн</li>
+          </ul>
+          <div class="actions">
+            <a class="play" href="/dice/">Подробнее об игре</a>
+            <a class="ghost" href="/dice/#how">Как играть</a>
+            <p class="play-help">Одиночная игра без регистрации и интернета</p>
+            <span class="store">Скоро в RuStore и Яндекс Играх</span>
+          </div>
+        </article>
+      </div>
+
+      <section class="all-games" aria-labelledby="all-games-title">
+        <div class="all-games-head">
+          <h2 id="all-games-title">Все 12 игр сборника «МЯТА»</h2>
+          <a href="/games/">Правила и описание игр →</a>
         </div>
-        <ul class="features">
-          <li>Слияние трёх и более одинаковых кубиков</li>
-          <li>Сетки 3×3, 4×4, 5×5 и 6×6</li>
-          <li>Скины, фоны и три бустера</li>
-          <li>100% офлайн</li>
+        <ul class="games-list">
+          <li><a href="/games/spy/">Шпион</a></li>
+          <li><a href="/games/dice/">Кости</a></li>
+          <li><a href="/games/words/">Объясни слово</a></li>
+          <li><a href="/games/whomi/">Кто я?</a></li>
+          <li><a href="/games/bunker/">Бункер</a></li>
+          <li><a href="/games/danetki/">Данетки</a></li>
+          <li><a href="/games/tod/">Правда или действие</a></li>
+          <li><a href="/games/five/">5 секунд</a></li>
+          <li><a href="/games/mafia/">Мафия</a></li>
+          <li><a href="/games/crocodile/">Крокодил</a></li>
+          <li><a href="/games/never/">Я никогда не…</a></li>
+          <li><a href="/games/hat/">Шляпа</a></li>
         </ul>
-        <div class="actions">
-          <a class="play" href="/dice/">Подробнее об игре</a>
-          <span class="store">Скоро в RuStore и Яндекс Играх</span>
-        </div>
-      </article>
+      </section>
     </main>
+
     <footer>
-      <p><a href="/games/">Все 12 игр и правила</a> · <a href="/dice/">Мятные грани</a></p>
+      <p><a href="/games/">Все 12 игр и правила</a> · <a href="/dice/">Мятные грани</a> · <a href="https://vk.ru/myatagames" target="_blank" rel="noopener noreferrer">Мы ВКонтакте</a></p>
       <p><a href="/privacy/">Политика конфиденциальности</a></p>
       <p>Поддержка: <a href="mailto:help.myata.app@yandex.ru">help.myata.app@yandex.ru</a></p>
       <p>Разработчик: Чуркин Ярослав Олегович</p>
@@ -439,9 +214,10 @@
   <!-- При любых корректировках функционала, кнопок или разделов сайта обязательно проверять и актуализировать JS-цели Яндекс Метрики (115286841). -->
   <script>
     (function () {
-      function reachGoal(goal) {
+      function reachGoal(goal, params) {
         if (typeof window.ym === "function") {
-          window.ym(115286841, "reachGoal", goal);
+          if (params) window.ym(115286841, "reachGoal", goal, params);
+          else window.ym(115286841, "reachGoal", goal);
         }
       }
 
@@ -456,6 +232,15 @@
       function isPlayHref(href) {
         var path = pathnameOf(href);
         return path === "/play" || path === "/play/" || path === "/play/index.html";
+      }
+
+      function playClickParams(href) {
+        var params = { source_page: window.location.pathname || "/" };
+        try {
+          var game = (new URL(href, window.location.href).searchParams.get("game") || "").trim().toLowerCase();
+          params.game = game || "all";
+        } catch (error) {}
+        return params;
       }
 
       function isRuStoreHref(href) {
@@ -476,16 +261,18 @@
         var href = link.getAttribute("href") || "";
         var dataGoal = link.getAttribute("data-goal") || "";
         var goal = "";
+        var params = null;
 
         if (dataGoal === "click_play_web" || isPlayHref(href)) {
           goal = "click_play_web";
+          params = playClickParams(href);
         } else if (/^mailto:/i.test(href)) {
           goal = "support_or_suggest_click";
         } else if (dataGoal === "click_rustore" || isRuStoreHref(href)) {
           goal = "click_rustore";
         }
 
-        if (goal) reachGoal(goal);
+        if (goal) reachGoal(goal, params);
       });
     })();
   </script>

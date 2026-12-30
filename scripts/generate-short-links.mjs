@@ -67,7 +67,7 @@ function redirectPage(slug, target) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <link rel="canonical" href="${safe}" />
+  <link rel="canonical" href="https://myatagames.ru/play/" />
   <meta http-equiv="refresh" content="0;url=${safe}" />
   <title>МЯТА</title>
   ${MARKER}

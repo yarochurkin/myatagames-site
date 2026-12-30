@@ -1,6 +1,6 @@
 User-agent: *
+Disallow: /play-test/
 Allow: /
 
+Clean-param: utm_source&utm_medium&utm_campaign&room&game /play/
 Sitemap: https://myatagames.ru/sitemap.xml
-
-Disallow: /play-test/

@@ -16,7 +16,13 @@
   <meta property="og:title" content="Политика конфиденциальности — МЯТА" />
   <meta property="og:description" content="Политика конфиденциальности студии «МЯТА» (Myata Games) для мобильных и веб-приложений Разработчика и сайта myatagames.ru." />
   <meta property="og:url" content="https://myatagames.ru/privacy/" />
-  <meta property="og:image" content="https://myatagames.ru/icon.png" />
+  <meta property="og:image" content="https://myatagames.ru/og/myata-games.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Политика конфиденциальности — МЯТА" />
+  <meta name="twitter:description" content="Политика конфиденциальности студии «МЯТА» (Myata Games) для мобильных и веб-приложений Разработчика и сайта myatagames.ru." />
+  <meta name="twitter:image" content="https://myatagames.ru/og/myata-games.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@700&display=swap" rel="stylesheet" />
@@ -313,10 +319,21 @@
   <!-- При любых корректировках функционала, кнопок или разделов сайта обязательно проверять и актуализировать JS-цели Яндекс Метрики (115286841). -->
   <script>
     (function () {
-      function reachGoal(goal) {
+      function reachGoal(goal, params) {
         if (typeof window.ym === "function") {
-          window.ym(115286841, "reachGoal", goal);
+          if (params) window.ym(115286841, "reachGoal", goal, params);
+          else window.ym(115286841, "reachGoal", goal);
         }
+      }
+
+      function playClickParams(href) {
+        var params = { source_page: window.location.pathname || "/" };
+        try {
+          var game = (new URL(href, window.location.href).searchParams.get("game") || "").trim().toLowerCase();
+          if (game === "alias") game = "words";
+          if (game) params.game = game;
+        } catch (error) {}
+        return params;
       }
 
       function pathnameOf(href) {
@@ -350,16 +367,18 @@
         var href = link.getAttribute("href") || "";
         var dataGoal = link.getAttribute("data-goal") || "";
         var goal = "";
+        var params = null;
 
         if (dataGoal === "click_play_web" || isPlayHref(href)) {
           goal = "click_play_web";
+          params = playClickParams(href);
         } else if (/^mailto:/i.test(href)) {
           goal = "support_or_suggest_click";
         } else if (dataGoal === "click_rustore" || isRuStoreHref(href)) {
           goal = "click_rustore";
         }
 
-        if (goal) reachGoal(goal);
+        if (goal) reachGoal(goal, params);
       });
     })();
   </script>
